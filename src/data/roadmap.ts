@@ -1,0 +1,140 @@
+import { RoadmapNodeData } from "@/types";
+import { type Node, type Edge } from "@xyflow/react";
+
+export const roadmapNodes: Node<RoadmapNodeData>[] = [
+  {
+    id: "ml",
+    type: "roadmap",
+    position: { x: 400, y: 0 },
+    data: { label: "Machine Learning", icon: "Brain", slug: "/topics/ml-introduction" },
+  },
+  {
+    id: "supervised",
+    type: "roadmap",
+    position: { x: 200, y: 150 },
+    data: { label: "Supervised Learning", icon: "Target", slug: "/topics/supervised-learning" },
+  },
+  {
+    id: "unsupervised",
+    type: "roadmap",
+    position: { x: 600, y: 150 },
+    data: { label: "Unsupervised Learning", icon: "Layers", slug: "/topics/unsupervised-learning" },
+  },
+  {
+    id: "regression",
+    type: "roadmap",
+    position: { x: 0, y: 300 },
+    data: { label: "Regression", icon: "TrendingUp" },
+  },
+  {
+    id: "classification",
+    type: "roadmap",
+    position: { x: 200, y: 300 },
+    data: { label: "Classification", icon: "GitBranch" },
+  },
+  {
+    id: "ensemble",
+    type: "roadmap",
+    position: { x: 400, y: 300 },
+    data: { label: "Ensemble Methods", icon: "GitFork" },
+  },
+  {
+    id: "clustering",
+    type: "roadmap",
+    position: { x: 600, y: 300 },
+    data: { label: "Clustering", icon: "Orbit" },
+  },
+  {
+    id: "dim-reduction",
+    type: "roadmap",
+    position: { x: 800, y: 300 },
+    data: { label: "Dim. Reduction", icon: "BarChart3" },
+  },
+  {
+    id: "linear-regression",
+    type: "roadmap",
+    position: { x: -100, y: 450 },
+    data: { label: "Linear Regression", icon: "TrendingUp", slug: "/topics/linear-regression" },
+  },
+  {
+    id: "logistic-regression",
+    type: "roadmap",
+    position: { x: 100, y: 450 },
+    data: { label: "Logistic Regression", icon: "GitBranch", slug: "/topics/logistic-regression" },
+  },
+  {
+    id: "svm",
+    type: "roadmap",
+    position: { x: 200, y: 450 },
+    data: { label: "SVM", icon: "SeparatorHorizontal", slug: "/topics/support-vector-machines" },
+  },
+  {
+    id: "decision-trees",
+    type: "roadmap",
+    position: { x: 300, y: 450 },
+    data: { label: "Decision Trees", icon: "TreePine", slug: "/topics/decision-trees" },
+  },
+  {
+    id: "random-forest",
+    type: "roadmap",
+    position: { x: 400, y: 450 },
+    data: { label: "Random Forest", icon: "GitFork", slug: "/topics/random-forest" },
+  },
+  {
+    id: "boosting",
+    type: "roadmap",
+    position: { x: 500, y: 450 },
+    data: { label: "Boosting", icon: "TrendingUp", slug: "/topics/boosting" },
+  },
+  {
+    id: "neural-networks",
+    type: "roadmap",
+    position: { x: 600, y: 450 },
+    data: { label: "Neural Networks", icon: "Network", slug: "/topics/neural-networks" },
+  },
+  {
+    id: "pca",
+    type: "roadmap",
+    position: { x: 700, y: 450 },
+    data: { label: "PCA", icon: "BarChart3", slug: "/topics/principal-component-analysis" },
+  },
+  {
+    id: "kernel-pca",
+    type: "roadmap",
+    position: { x: 800, y: 450 },
+    data: { label: "Kernel PCA", icon: "CircleDot", slug: "/topics/kernel-pca" },
+  },
+  {
+    id: "kmeans",
+    type: "roadmap",
+    position: { x: 900, y: 450 },
+    data: { label: "K-Means", icon: "Orbit", slug: "/topics/k-means-clustering" },
+  },
+  {
+    id: "representation-learning",
+    type: "roadmap",
+    position: { x: 1000, y: 450 },
+    data: { label: "Rep. Learning", icon: "Database", slug: "/topics/representation-learning" },
+  },
+];
+
+export const roadmapEdges: Edge[] = [
+  { id: "e-ml-supervised", source: "ml", target: "supervised", type: "smoothstep", animated: true },
+  { id: "e-ml-unsupervised", source: "ml", target: "unsupervised", type: "smoothstep", animated: true },
+  { id: "e-supervised-regression", source: "supervised", target: "regression", type: "smoothstep" },
+  { id: "e-supervised-classification", source: "supervised", target: "classification", type: "smoothstep" },
+  { id: "e-supervised-ensemble", source: "supervised", target: "ensemble", type: "smoothstep" },
+  { id: "e-unsupervised-clustering", source: "unsupervised", target: "clustering", type: "smoothstep" },
+  { id: "e-unsupervised-dim", source: "unsupervised", target: "dim-reduction", type: "smoothstep" },
+  { id: "e-regression-linear", source: "regression", target: "linear-regression", type: "smoothstep" },
+  { id: "e-classification-logistic", source: "classification", target: "logistic-regression", type: "smoothstep" },
+  { id: "e-classification-svm", source: "classification", target: "svm", type: "smoothstep" },
+  { id: "e-classification-trees", source: "classification", target: "decision-trees", type: "smoothstep" },
+  { id: "e-ensemble-forest", source: "ensemble", target: "random-forest", type: "smoothstep" },
+  { id: "e-ensemble-boosting", source: "ensemble", target: "boosting", type: "smoothstep" },
+  { id: "e-classification-nn", source: "classification", target: "neural-networks", type: "smoothstep" },
+  { id: "e-dim-pca", source: "dim-reduction", target: "pca", type: "smoothstep" },
+  { id: "e-pca-kernel", source: "pca", target: "kernel-pca", type: "smoothstep" },
+  { id: "e-clustering-kmeans", source: "clustering", target: "kmeans", type: "smoothstep" },
+  { id: "e-clustering-rep", source: "clustering", target: "representation-learning", type: "smoothstep" },
+];
